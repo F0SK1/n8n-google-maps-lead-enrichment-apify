@@ -46,6 +46,17 @@ The final node (**Format Lead Table Data**) outputs flat, spreadsheet-ready rows
 1. Download [`workflow.json`](./workflow.json) from this repository.
 2. Open your n8n editor and select **Workflow menu (`...`) → Import from file**.
 3. Create a free [Apify](https://apify.com) account and copy your Personal API Token from **Settings → API & Integrations**.
-4. Open **Post Google Maps Data** and **Enrich Web Data Via Apify**, and replace `YOUR_APIFY_TOKEN` in the `Authorization` header:
-   ```text
-   Bearer YOUR_APIFY_TOKEN
+4. Open **Post Google Maps Data** and **Enrich Web Data Via Apify**, and replace `YOUR_APIFY_TOKEN` in the `Authorization` header (`Bearer YOUR_APIFY_TOKEN`).
+5. Update `searchStringsArray` in **Post Google Maps Data** (e.g., `["dental clinic in Austin"]`) and click **Execute**.
+
+---
+
+## Customization
+
+* **Target niche & volume:** Edit `searchStringsArray`, `maxCrawledPlacesPerSearch` (default: `15`), and `language` inside **Post Google Maps Data**.
+* **Crawl speed & fields:** Adjust `maxConcurrency` (default: `10`) or toggle `includeMarkdown`, `extractContacts`, and `detectTechStack` in **Enrich Web Data Via Apify**.
+* **Export destination:** Connect a **Google Sheets**, **Airtable**, or **HTTP Request** (CRM webhook) node right after **Format Lead Table Data** to store leads automatically.
+
+## Related
+
+* **Apify Actor:** [`f0sk1/web-to-markdown-business-intel`](https://apify.com/f0sk1/web-to-markdown-business-intel) (also compatible with MCP clients like Claude Desktop and Cursor).
